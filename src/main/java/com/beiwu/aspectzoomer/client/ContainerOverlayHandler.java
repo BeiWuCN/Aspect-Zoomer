@@ -30,31 +30,42 @@ public final class ContainerOverlayHandler {
         float scale = AspectZoomerConfig.SCALE.get().floatValue();
         Position position = AspectZoomerConfig.POSITION.get();
         GuiGraphicsExtractor graphics = event.getGuiGraphics();
-        Matrix3x2fStack pose = graphics.pose();
 
         for (Slot slot : event.getContainerScreen().getMenu().slots) {
             if (!slot.isActive()) continue;
             Holder<IAspect> aspect = firstAspect(slot.getItem());
-            if (aspect == null) continue;
-            int size = Math.max(1, Math.round(SLOT_SIZE * scale));
-            float factor = size / 16.0F;
-            pose.pushMatrix();
-            pose.translate(slot.x + switch (position) {
-                case TOP_LEFT, BOTTOM_LEFT -> 0;
-                case TOP_RIGHT, BOTTOM_RIGHT -> SLOT_SIZE - size;
-                case CENTER -> (SLOT_SIZE - size) / 2;
-            }, slot.y + switch (position) {
-                case TOP_LEFT, TOP_RIGHT -> 0;
-                case BOTTOM_LEFT, BOTTOM_RIGHT -> SLOT_SIZE - size;
-                case CENTER -> (SLOT_SIZE - size) / 2;
-            });
-            pose.scale(factor, factor);
-            AspectTagRenderer.render(graphics, 0, 0, aspect, 0.0F, 0, alpha, false);
-            pose.popMatrix();
+            if (aspect != null) draw(graphics, slot.x, slot.y, aspect, alpha, scale, position);
         }
     }
 
-    private static Holder<IAspect> firstAspect(ItemStack stack) {
+    static void draw(GuiGraphicsExtractor graphics, int x, int y, Holder<IAspect> aspect, float alpha, float scale, Position position) {
+        int size = Math.max(1, Math.round(SLOT_SIZE * scale));
+        float factor = size / 16.0F;
+        Matrix3x2fStack pose = graphics.pose();
+        pose.pushMatrix();
+        pose.translate(x + offsetX(position, size), y + offsetY(position, size));
+        pose.scale(factor, factor);
+        AspectTagRenderer.render(graphics, 0, 0, aspect, 0.0F, 0, alpha, false);
+        pose.popMatrix();
+    }
+
+    private static int offsetX(Position position, int size) {
+        return switch (position) {
+            case TOP_LEFT, BOTTOM_LEFT -> 0;
+            case TOP_RIGHT, BOTTOM_RIGHT -> SLOT_SIZE - size;
+            case CENTER -> (SLOT_SIZE - size) / 2;
+        };
+    }
+
+    private static int offsetY(Position position, int size) {
+        return switch (position) {
+            case TOP_LEFT, TOP_RIGHT -> 0;
+            case BOTTOM_LEFT, BOTTOM_RIGHT -> SLOT_SIZE - size;
+            case CENTER -> (SLOT_SIZE - size) / 2;
+        };
+    }
+
+    static Holder<IAspect> firstAspect(ItemStack stack) {
         IItemEssentia container = stack.getCapability(EssentiaCapabilities.CONTAINER);
         if (container == null || !container.countsTowardItemAspects()) return null;
         AspectList aspects = container.getAspects();
