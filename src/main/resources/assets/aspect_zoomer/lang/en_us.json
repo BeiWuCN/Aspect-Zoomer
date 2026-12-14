@@ -1,0 +1,13 @@
+{
+  "aspect_zoomer.configuration.title": "Aspect Zoomer Configuration",
+  "aspect_zoomer.configuration.section.aspect.zoomer.client.toml": "Aspect Zoomer Client Configuration",
+  "aspect_zoomer.configuration.section.aspect.zoomer.client.toml.title": "Aspect Zoomer Client Configuration",
+  "aspect_zoomer.configuration.enabled": "Enable Mod",
+  "aspect_zoomer.configuration.enabled.tooltip": "When disabled, aspect icons are not drawn on container slots.",
+  "aspect_zoomer.configuration.scale": "Icon Scale",
+  "aspect_zoomer.configuration.scale.tooltip": "Scale of the aspect icon relative to a 16x16 slot.",
+  "aspect_zoomer.configuration.alpha": "Icon Opacity",
+  "aspect_zoomer.configuration.alpha.tooltip": "Opacity of the aspect icon; 1.0 is fully opaque.",
+  "aspect_zoomer.configuration.position": "Icon Position",
+  "aspect_zoomer.configuration.position.tooltip": "Corner or center of the slot where the aspect icon is drawn."
+}
