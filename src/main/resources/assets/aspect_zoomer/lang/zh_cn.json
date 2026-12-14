@@ -1,0 +1,13 @@
+{
+  "aspect_zoomer.configuration.title": "Aspect Zoomer配置",
+  "aspect_zoomer.configuration.section.aspect.zoomer.client.toml": "Aspect Zoomer客户端配置",
+  "aspect_zoomer.configuration.section.aspect.zoomer.client.toml.title": "Aspect Zoomer客户端配置",
+  "aspect_zoomer.configuration.enabled": "启用模组",
+  "aspect_zoomer.configuration.enabled.tooltip": "关闭后不再在容器槽位显示要素图标。",
+  "aspect_zoomer.configuration.scale": "图标缩放",
+  "aspect_zoomer.configuration.scale.tooltip": "要素图标相对 16x16 槽位的缩放比例。",
+  "aspect_zoomer.configuration.alpha": "图标透明度",
+  "aspect_zoomer.configuration.alpha.tooltip": "要素图标的透明度，1.0 为完全不透明。",
+  "aspect_zoomer.configuration.position": "图标位置",
+  "aspect_zoomer.configuration.position.tooltip": "要素图标在槽位内的显示位置。"
+}
