@@ -1,3 +1,5 @@
+![Aspect Zoomer](show.png)
+
 # Aspect Zoomer
 
 Thaumaturge 1.21.1 NeoForge 附属，复刻自 [Thaumcraft Aspect Annotations](https://github.com/Aedial/Thaumcraft-Aspect-Annotations)。在容器槽位和屏幕底部快捷栏中为物品叠加第一个要素的图标，不显示数量，也不受要素知识解锁状态影响。
