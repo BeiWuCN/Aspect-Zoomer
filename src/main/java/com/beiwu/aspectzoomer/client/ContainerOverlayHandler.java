@@ -22,6 +22,7 @@ import net.neoforged.neoforge.client.event.ContainerScreenEvent;
 @EventBusSubscriber(modid = AspectZoomer.MODID, value = Dist.CLIENT)
 public final class ContainerOverlayHandler {
     private static final int SLOT_SIZE = 16;
+    private static final float ICON_Z = 300.0F;
 
     @SubscribeEvent
     public static void onForeground(ContainerScreenEvent.Render.Foreground event) {
@@ -30,31 +31,42 @@ public final class ContainerOverlayHandler {
         float scale = AspectZoomerConfig.SCALE.get().floatValue();
         Position position = AspectZoomerConfig.POSITION.get();
         GuiGraphics graphics = event.getGuiGraphics();
-        PoseStack pose = graphics.pose();
 
         for (Slot slot : event.getContainerScreen().getMenu().slots) {
             if (!slot.isActive()) continue;
             Holder<IAspect> aspect = firstAspect(slot.getItem());
-            if (aspect == null) continue;
-            int size = Math.max(1, Math.round(SLOT_SIZE * scale));
-            float factor = size / 16.0F;
-            pose.pushPose();
-            pose.translate(slot.x + switch (position) {
-                case TOP_LEFT, BOTTOM_LEFT -> 0;
-                case TOP_RIGHT, BOTTOM_RIGHT -> SLOT_SIZE - size;
-                case CENTER -> (SLOT_SIZE - size) / 2;
-            }, slot.y + switch (position) {
-                case TOP_LEFT, TOP_RIGHT -> 0;
-                case BOTTOM_LEFT, BOTTOM_RIGHT -> SLOT_SIZE - size;
-                case CENTER -> (SLOT_SIZE - size) / 2;
-            }, 300.0F);
-            pose.scale(factor, factor, 1.0F);
-            AspectTagRenderer.render(graphics, 0, 0, aspect, 0.0F, 0, alpha, false);
-            pose.popPose();
+            if (aspect != null) draw(graphics, slot.x, slot.y, aspect, alpha, scale, position);
         }
     }
 
-    private static Holder<IAspect> firstAspect(ItemStack stack) {
+    static void draw(GuiGraphics graphics, int x, int y, Holder<IAspect> aspect, float alpha, float scale, Position position) {
+        int size = Math.max(1, Math.round(SLOT_SIZE * scale));
+        float factor = size / 16.0F;
+        PoseStack pose = graphics.pose();
+        pose.pushPose();
+        pose.translate(x + offsetX(position, size), y + offsetY(position, size), ICON_Z);
+        pose.scale(factor, factor, 1.0F);
+        AspectTagRenderer.render(graphics, 0, 0, aspect, 0.0F, 0, alpha, false);
+        pose.popPose();
+    }
+
+    private static int offsetX(Position position, int size) {
+        return switch (position) {
+            case TOP_LEFT, BOTTOM_LEFT -> 0;
+            case TOP_RIGHT, BOTTOM_RIGHT -> SLOT_SIZE - size;
+            case CENTER -> (SLOT_SIZE - size) / 2;
+        };
+    }
+
+    private static int offsetY(Position position, int size) {
+        return switch (position) {
+            case TOP_LEFT, TOP_RIGHT -> 0;
+            case BOTTOM_LEFT, BOTTOM_RIGHT -> SLOT_SIZE - size;
+            case CENTER -> (SLOT_SIZE - size) / 2;
+        };
+    }
+
+    static Holder<IAspect> firstAspect(ItemStack stack) {
         IItemEssentia container = stack.getCapability(EssentiaCapabilities.CONTAINER);
         if (container == null || !container.countsTowardItemAspects()) return null;
         AspectList aspects = container.getAspects();

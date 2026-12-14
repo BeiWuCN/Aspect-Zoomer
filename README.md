@@ -1,6 +1,6 @@
 # Aspect Zoomer
 
-Thaumaturge 1.21.1 NeoForge 附属，复刻自 [Thaumcraft Aspect Annotations](https://github.com/Aedial/Thaumcraft-Aspect-Annotations)。在容器槽位中为物品叠加第一个要素的图标，不显示数量，也不受要素知识解锁状态影响。
+Thaumaturge 1.21.1 NeoForge 附属，复刻自 [Thaumcraft Aspect Annotations](https://github.com/Aedial/Thaumcraft-Aspect-Annotations)。在容器槽位和屏幕底部快捷栏中为物品叠加第一个要素的图标，不显示数量，也不受要素知识解锁状态影响。
 
 覆盖安瓿、源质罐子/虚空罐子和魔力水晶碎片；读取方式为 Thaumaturge 的 `EssentiaCapabilities.CONTAINER` 物品能力，因此使用同一能力提供要素的附属物品也会显示。
 
@@ -24,4 +24,4 @@ Thaumaturge 1.21.1 NeoForge 附属，复刻自 [Thaumcraft Aspect Annotations](h
 ./gradlew build
 ```
 
-产物在 `build/libs/aspect_zoomer-0.1.0.jar`，运行需要 Thaumaturge 1.1.1+。
+产物在 `build/libs/aspect_zoomer-0.1.1.jar`，运行需要 Thaumaturge 1.1.1+。
