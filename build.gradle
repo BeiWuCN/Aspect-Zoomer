@@ -27,7 +27,7 @@ repositories {
 }
 
 dependencies {
-    implementation "curse.maven:thaumaturge-1628024:9815157"
+    implementation "curse.maven:thaumaturge-1628024:10742565"
     runtimeOnly "top.theillusivec4.curios:curios-neoforge:9.5.1+1.21.1"
     runtimeOnly "maven.modrinth:lithostitched:1.8.1-neoforge-21.1"
 }

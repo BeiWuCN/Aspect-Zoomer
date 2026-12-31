@@ -27,6 +27,9 @@ side="BOTH"
 [[dependencies.${mod_id}]]
 modId="thaumaturge"
 type="required"
-versionRange="[1.1.1,)"
+versionRange="[1.2.0,)"
 ordering="NONE"
 side="BOTH"
+
+[[mixins]]
+config="aspect_zoomer.mixins.json"
