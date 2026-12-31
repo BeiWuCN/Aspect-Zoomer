@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.beiwu.aspectzoomer.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "plugin": "com.beiwu.aspectzoomer.mixin.ZoomCompatPlugin",
+  "client": [
+    "ItemZoomerRenderMixin",
+    "ItemZoomRenderMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

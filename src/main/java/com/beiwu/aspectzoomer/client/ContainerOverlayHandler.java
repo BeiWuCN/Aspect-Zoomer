@@ -7,8 +7,10 @@ import com.leclowndu93150.thaumaturge.api.aspect.AspectInstance;
 import com.leclowndu93150.thaumaturge.api.aspect.AspectList;
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.api.essentia.EssentiaCapabilities;
+import com.leclowndu93150.thaumaturge.api.essentia.EssentiaList;
 import com.leclowndu93150.thaumaturge.api.essentia.IItemEssentia;
 import com.leclowndu93150.thaumaturge.client.render.aspect.AspectTagRenderer;
+import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.core.Holder;
 import net.minecraft.world.inventory.Slot;
@@ -66,9 +68,18 @@ public final class ContainerOverlayHandler {
     }
 
     static Holder<IAspect> firstAspect(ItemStack stack) {
+        if (stack == null || stack.isEmpty()) return null;
         IItemEssentia container = stack.getCapability(EssentiaCapabilities.CONTAINER);
-        if (container == null || !container.countsTowardItemAspects()) return null;
-        AspectList aspects = container.getAspects();
+        if (container != null) {
+            if (!container.countsTowardItemAspects()) return null;
+            Holder<IAspect> aspect = firstAspect(container.getAspects());
+            if (aspect != null) return aspect;
+        }
+        EssentiaList contents = stack.get(TTDataComponents.ESSENTIA_CONTENTS.get());
+        return contents == null ? null : firstAspect(contents.contents());
+    }
+
+    private static Holder<IAspect> firstAspect(AspectList aspects) {
         if (aspects == null) return null;
         for (AspectInstance instance : aspects.entries())
             if (instance != null && instance.aspect() != null) return instance.aspect();

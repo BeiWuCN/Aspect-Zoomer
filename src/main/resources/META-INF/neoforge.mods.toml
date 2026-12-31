@@ -30,3 +30,6 @@ type="required"
 versionRange="[1.1.0,)"
 ordering="NONE"
 side="BOTH"
+
+[[mixins]]
+config="aspect_zoomer.mixins.json"
